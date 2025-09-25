@@ -1,0 +1,212 @@
+<!doctype html>
+
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg1:#ffdee9;--bg2:#b5fffc;--accent:#ff5c8a}
+    *{box-sizing:border-box}
+    body,html{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    .page{
+      min-height:100%;
+      background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.3), transparent 15%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }.card{
+  width:100%;max-width:980px;background:rgba(255,255,255,0.85);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,0.12);overflow:hidden;position:relative;
+}
+
+header{padding:22px 30px;background:linear-gradient(90deg,rgba(255,255,255,0.1),rgba(255,255,255,0.02));display:flex;align-items:center;gap:16px}
+.logo{font-family:'Great Vibes',cursive;font-size:34px;color:var(--accent)}
+.sub{color:#333;opacity:0.8}
+
+/* slideshow */
+.slideshow{position:relative;height:520px;background:transparent}
+.slides{display:flex;transition:transform .6s cubic-bezier(.2,.9,.3,1);height:100%}
+.slide{min-width:100%;padding:36px;display:flex;gap:28px;align-items:center}
+
+.left{flex:1}
+.right{flex:1;padding:12px}
+
+h1{font-family:'Great Vibes',cursive;font-size:48px;margin:0}
+p.lead{font-size:18px;color:#4b4b4b;margin-top:8px}
+
+.balloons{display:flex;gap:12px;margin-top:18px}
+.balloon{font-size:48px;transform-origin:center;animation:float 4s ease-in-out infinite}
+.balloon:nth-child(2){animation-delay:.3s}
+.balloon:nth-child(3){animation-delay:.6s}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
+/* controls */
+.controls{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.btn{background:rgba(255,255,255,0.9);border:none;padding:10px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.08);cursor:pointer}
+
+.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,0.15);cursor:pointer}
+.dot.active{background:var(--accent)}
+
+/* gift icons */
+.gifts{display:flex;gap:18px;flex-wrap:wrap}
+.gift{width:120px;height:120px;border-radius:14px;background:linear-gradient(180deg,#fff, #ffd9ec);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 10px 20px rgba(0,0,0,0.08);cursor:pointer;transition:transform .22s}
+.gift:hover{transform:translateY(-6px)}
+.gift .emoji{font-size:36px}
+.gift .label{font-weight:600;margin-top:8px}
+
+/* hearts background */
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;opacity:.9;font-size:20px;animation:rise 6s linear infinite}
+@keyframes rise{0%{transform:translateY(100vh) scale(.6);opacity:.1}50%{opacity:.9}100%{transform:translateY(-20vh) scale(1.2);opacity:0}}
+
+/* small responsive */
+@media (max-width:860px){.slide{flex-direction:column}.right{order:-1}.card{border-radius:14px}.slideshow{height:760px}}
+
+/* confetti */
+.confetti-piece{width:10px;height:14px;position:absolute;opacity:0.9}
+
+footer{padding:18px 30px;background:linear-gradient(90deg,rgba(0,0,0,0.03),transparent);display:flex;justify-content:space-between;align-items:center}
+.share{display:flex;gap:10px}
+.small{font-size:13px;color:#555}
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card" id="card">
+      <div class="hearts" id="hearts"></div>
+      <header>
+        <div class="logo">Happy Birthday</div>
+        <div class="sub">A special page made with lots of pyaar 💖</div>
+      </header><section class="slideshow" aria-label="Birthday slides">
+    <div class="controls">
+      <button class="btn" id="prev">◀</button>
+      <button class="btn" id="next">▶</button>
+    </div>
+
+    <div class="slides" id="slides">
+      <!-- Slide 1: Romantic greeting -->
+      <div class="slide" style="background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));">
+        <div class="left">
+          <h1>Janmadin Mubarak, Priya 🌹</h1>
+          <p class="lead">Aaj ka din tumhare liye pyaar, khushiyan aur mithaas se bhara ho. Tumhari muskaan hamari duniya roshan karti hai.</p>
+          <div class="balloons">
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+          </div>
+          <div style="margin-top:20px">
+            <button class="btn" id="surprise1">Open a surprise 🎁</button>
+          </div>
+        </div>
+        <div class="right">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23fff1f5'/><stop offset='1' stop-color='%23ffdbe6'/></linearGradient></defs><g><circle cx='180' cy='140' r='110' fill='url(%23g)' stroke='%23ffb6d5' stroke-width='6'/><text x='180' y='170' font-size='28' text-anchor='middle' font-family='Great Vibes, cursive' fill='%23ff5c8a'>Love</text></g></svg>" alt="heart" style="max-width:100%;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.06)"/>
+        </div>
+      </div>
+
+      <!-- Slide 2: Memory carousel -->
+      <div class="slide">
+        <div class="left">
+          <h1>Yaadein aur fun 🎶</h1>
+          <p class="lead">Humare saath bitaye pal — hasi, gupshup, aur late-night chai. Aaj un palon ko yaad karte hain aur naye pal banate hain.</p>
+          <div style="margin-top:18px" class="gifts">
+            <div class="gift" data-msg="Ek romantic dinner date!"> <div class="emoji">🍽️</div><div class="label">Dinner</div></div>
+            <div class="gift" data-msg="A heartfelt playlist just for you"> <div class="emoji">🎵</div><div class="label">Playlist</div></div>
+            <div class="gift" data-msg="Ek chhoti trip plan karte hain"> <div class="emoji">🧳</div><div class="label">Trip</div></div>
+            <div class="gift" data-msg="Tumhare liye ek poem likhi hai"> <div class="emoji">✍️</div><div class="label">Poem</div></div>
+          </div>
+        </div>
+        <div class="right">
+          <div style="padding:20px;background:linear-gradient(180deg,#fff,#fdf7ff);border-radius:12px;box-shadow:inset 0 6px 18px rgba(0,0,0,0.03)">
+            <h3 style="margin-top:0">Photo strip</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div style="height:120px;background:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop&s=placeholder') center/cover;border-radius:8px"></div>
+              <div style="height:120px;background:url('https://images.unsplash.com/photo-1504151932400-72d4384f04b5?q=80&w=800&auto=format&fit=crop&s=placeholder') center/cover;border-radius:8px"></div>
+              <div style="height:120px;background:url('https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=800&auto=format&fit=crop&s=placeholder') center/cover;border-radius:8px"></div>
+              <div style="height:120px;background:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=800&auto=format&fit=crop&s=placeholder') center/cover;border-radius:8px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Wishes & interactive gift -->
+      <div class="slide" style="background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));">
+        <div class="left">
+          <h1>Har Khushi Tumhari Ho ✨</h1>
+          <p class="lead">Aaj tumhare sapne ek naye rang lein. Har kadam par pyaar aur safalta mile.</p>
+          <div style="margin-top:20px">
+            <button class="btn" id="surprise2">Open gift box 🎀</button>
+          </div>
+        </div>
+        <div class="right">
+          <div style="padding:22px;border-radius:12px;background:linear-gradient(90deg,#fff8f9,#fff);box-shadow:0 8px 20px rgba(0,0,0,0.04)">
+            <h3 style="margin-top:0">A personal note</h3>
+            <p style="margin:0;color:#444">"Tumhari muskurahat mere liye subah ka pehla suraj hai. Happy Birthday, meri jaan."</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <footer>
+    <div class="small">Made with ❤️ — Customize it any time</div>
+    <div class="share"><button class="btn" id="toggleHearts">Toggle Hearts</button><button class="btn" id="confetti">Celebrate 🎉</button></div>
+  </footer>
+</div>
+
+  </div>  <script>
+    // slideshow logic
+    const slidesEl = document.getElementById('slides');
+    const total = slidesEl.children.length;
+    let idx = 0;
+    const dots = document.getElementById('dots');
+    function update(){
+      slidesEl.style.transform = `translateX(${-idx * 100}%)`;
+      Array.from(dots.children).forEach((d,i)=> d.classList.toggle('active', i===idx));
+    }
+    // create dots
+    for(let i=0;i<total;i++){const d=document.createElement('div');d.className='dot';d.addEventListener('click',()=>{idx=i;update()});dots.appendChild(d)}
+    update();
+    document.getElementById('next').addEventListener('click',()=>{idx=(idx+1)%total;update()});
+    document.getElementById('prev').addEventListener('click',()=>{idx=(idx-1+total)%total;update()});
+
+    // autoplay
+    let autoplay=setInterval(()=>{idx=(idx+1)%total;update()},5000);
+    [document.getElementById('next'),document.getElementById('prev')].forEach(btn=>btn.addEventListener('click',()=>{clearInterval(autoplay);autoplay=setInterval(()=>{idx=(idx+1)%total;update()},6000)}));
+
+    // hearts background
+    const hearts = document.getElementById('hearts');
+    let heartsOn = true;
+    function makeHeart(){
+      const el = document.createElement('div');el.className='heart';el.textContent='❤️';
+      el.style.left = Math.random()*100+'%';
+      el.style.fontSize = (12+Math.random()*28)+'px';
+      el.style.animationDuration = (4+Math.random()*6)+'s';
+      hearts.appendChild(el);
+      setTimeout(()=>el.remove(),10000);
+    }
+    let heartTimer = setInterval(makeHeart,400);
+    document.getElementById('toggleHearts').addEventListener('click',()=>{
+      heartsOn = !heartsOn; if(heartsOn){heartTimer=setInterval(makeHeart,400)} else {clearInterval(heartTimer);hearts.innerHTML=''}
+    });
+
+    // gift click reveals
+    document.querySelectorAll('.gift').forEach(g=>{g.addEventListener('click',()=>{alert(g.dataset.msg)})});
+
+    // surprise buttons
+    document.getElementById('surprise1').addEventListener('click',()=>{alert('Surprise! Ek pyara sa note: Tum bahut special ho 💕')});
+    document.getElementById('surprise2').addEventListener('click',()=>{alert('Gift opened: Tumhare liye ek virtual hug 🤗')});
+
+    // confetti simple
+    document.getElementById('confetti').addEventListener('click',()=>{
+      for(let i=0;i<120;i++){const c=document.createElement('div');c.className='confetti-piece';c.style.left=Math.random()*100+'%';c.style.top=(Math.random()*40)+'%';c.style.background=['#ff5c8a','#ffd166','#6ee7b7','#9ad0f5'][Math.floor(Math.random()*4)];c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);setTimeout(()=>c.remove(),2500)}
+    });
+
+    // small accessibility: pause autoplay on focus
+    document.querySelectorAll('button').forEach(b=>b.addEventListener('focus',()=>clearInterval(autoplay)));
+  </script></body>
+</html>
